@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flow Glow UI Showcase</title>
+  <link rel="stylesheet" href="./flow-glow.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">FLOW GLOW SYSTEM / CSS-ONLY CORE</p>
+      <h1>流光组件展示</h1>
+      <p class="lede">
+        一套适用于按钮、卡片、搜索栏和表单的流光边缘系统。
+        下方第一个板块是可调参 Sandbox；再往下是各组件场景介绍。
+      </p>
+    </header>
+
+    <section class="section sandbox-section" id="sandbox">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">SANDBOX</p>
+          <h2>光带调参</h2>
+        </div>
+        <p>所有滑块只作用于左侧预览按钮。拖动后应立刻看到速度、光带长度、亮度、光晕与边线变化。</p>
+      </div>
+
+      <div class="sandbox panel">
+        <div class="sandbox-stage">
+          <div
+            class="flow-frame flow-frame--sandbox flow-always"
+            id="sandbox-frame"
+          >
+            <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+            <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+            <span class="flow-ring" aria-hidden="true"></span>
+            <button class="glow-button" type="button">Let me glow</button>
+          </div>
+          <p class="sandbox-hint">实时预览 · 持续循环</p>
+        </div>
+
+        <div class="toolbar" id="sandbox-controls">
+          <label>
+            <span>流动速度</span>
+            <output id="speed-output">4.2s</output>
+            <input id="speed" type="range" min=".6" max="12" step=".1" value="4.2" />
+          </label>
+
+          <label>
+            <span>光带长度</span>
+            <output id="beam-output">76°</output>
+            <input id="beam" type="range" min="24" max="160" step="1" value="76" />
+          </label>
+
+          <label>
+            <span>发光亮度</span>
+            <output id="intensity-output">1.00×</output>
+            <input id="intensity" type="range" min=".2" max="2.5" step=".05" value="1" />
+          </label>
+
+          <label>
+            <span>光晕半径</span>
+            <output id="blur-output">12px</output>
+            <input id="blur" type="range" min="0" max="36" step="1" value="12" />
+          </label>
+
+          <label>
+            <span>边线宽度</span>
+            <output id="thickness-output">1.25px</output>
+            <input id="thickness" type="range" min=".5" max="5" step=".05" value="1.25" />
+          </label>
+
+          <div class="rgb-block">
+            <div class="rgb-block__head">
+              <span>光带颜色 RGB</span>
+              <span class="rgb-swatch" id="rgb-swatch" aria-hidden="true"></span>
+              <output id="rgb-output">154 82 255</output>
+            </div>
+            <label class="rgb-channel">
+              <span>R</span>
+              <output id="r-output">154</output>
+              <input id="r" type="range" min="0" max="255" step="1" value="154" />
+            </label>
+            <label class="rgb-channel">
+              <span>G</span>
+              <output id="g-output">82</output>
+              <input id="g" type="range" min="0" max="255" step="1" value="82" />
+            </label>
+            <label class="rgb-channel">
+              <span>B</span>
+              <output id="b-output">255</output>
+              <input id="b" type="range" min="0" max="255" step="1" value="255" />
+            </label>
+          </div>
+
+          <div class="toolbar-actions">
+            <button class="quiet-button" id="motion-toggle" type="button">暂停动画</button>
+            <button class="quiet-button" id="reset-controls" type="button">恢复默认</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">01</p>
+          <h2>按钮</h2>
+        </div>
+        <p>高对比、短光带、持续循环。适合主操作和关键 CTA。以下为固定示例，不受上方 Sandbox 影响。</p>
+      </div>
+
+      <div class="button-stage panel">
+        <div class="flow-frame flow-frame--button flow-always">
+          <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+          <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+          <span class="flow-ring" aria-hidden="true"></span>
+          <button class="glow-button" type="button">Let me glow</button>
+        </div>
+
+        <button class="secondary-button" type="button">
+          <span class="secondary-button__dot"></span>
+          Generate preview
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">02</p>
+          <h2>小卡片</h2>
+        </div>
+        <p>默认极弱，仅在悬停时提高亮度，避免页面同时出现大量移动高光。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="flow-frame flow-frame--card flow-on-hover">
+          <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+          <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+          <span class="flow-ring" aria-hidden="true"></span>
+          <div class="mini-card">
+            <div class="icon-box icon-orbit" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="mini-card__top">
+              <span class="status-dot"></span>
+              <span>ACTIVE STRATEGY</span>
+            </div>
+            <h3>Low-risk yield</h3>
+            <p>自动寻找已批准协议中的稳定收益机会。</p>
+            <div class="metric-row">
+              <strong>8.42%</strong>
+              <span>Estimated APY</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flow-frame flow-frame--card flow-on-hover flow-cyan">
+          <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+          <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+          <span class="flow-ring" aria-hidden="true"></span>
+          <div class="mini-card">
+            <div class="icon-box icon-grid" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="mini-card__top">
+              <span class="status-dot"></span>
+              <span>CONNECTED</span>
+            </div>
+            <h3>Agent runtime</h3>
+            <p>策略执行受本地 policy engine 与额度限制保护。</p>
+            <div class="metric-row">
+              <strong>24</strong>
+              <span>Actions today</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="flow-frame flow-frame--card flow-on-hover flow-gold">
+          <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+          <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+          <span class="flow-ring" aria-hidden="true"></span>
+          <div class="mini-card">
+            <div class="icon-box icon-wave" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="mini-card__top">
+              <span class="status-dot"></span>
+              <span>MONITORED</span>
+            </div>
+            <h3>Policy ceiling</h3>
+            <p>单笔、每日和协议级限制均已启用。</p>
+            <div class="metric-row">
+              <strong>$5,000</strong>
+              <span>Daily limit</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">03</p>
+          <h2>搜索栏</h2>
+        </div>
+        <p>仅在聚焦或悬停时启动，光带更长、更柔和，不抢输入内容。</p>
+      </div>
+
+      <div class="search-demo panel">
+        <div class="flow-frame flow-frame--search flow-on-focus">
+          <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+          <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+          <span class="flow-ring" aria-hidden="true"></span>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/>
+            </svg>
+            <input type="search" placeholder="Search strategies, protocols, assets…" />
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+
+        <div class="search-hints">
+          <button type="button">Stable yield</button>
+          <button type="button">Ethereum</button>
+          <button type="button">Low risk</button>
+          <button type="button">Recently used</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">04</p>
+          <h2>表单</h2>
+        </div>
+        <p>流光只用于当前活动输入框和提交按钮，验证错误仍使用明确的语义色。</p>
+      </div>
+
+      <form class="form-panel panel" id="demo-form">
+        <div class="form-copy">
+          <p class="eyebrow">CREATE AUTOMATION</p>
+          <h3>New execution policy</h3>
+          <p>这是一种克制的用法：焦点进入字段时显示流光，离开后立即回落。</p>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="policy-name">Policy name</label>
+            <div class="flow-frame flow-frame--input flow-on-focus">
+              <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+              <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+              <span class="flow-ring" aria-hidden="true"></span>
+              <input id="policy-name" type="text" placeholder="Conservative DeFi" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="daily-limit">Daily limit</label>
+              <div class="flow-frame flow-frame--input flow-on-focus">
+                <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+                <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+                <span class="flow-ring" aria-hidden="true"></span>
+                <div class="prefix-input">
+                  <span>$</span>
+                  <input id="daily-limit" inputmode="decimal" placeholder="5,000" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="network">Network</label>
+              <div class="flow-frame flow-frame--input flow-on-focus">
+                <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+                <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+                <span class="flow-ring" aria-hidden="true"></span>
+                <select id="network">
+                  <option>Ethereum</option>
+                  <option>Base</option>
+                  <option>Arbitrum</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="text-button" type="button">Cancel</button>
+            <div class="flow-frame flow-frame--submit flow-always">
+              <span class="flow-ring flow-ring--far" aria-hidden="true"></span>
+              <span class="flow-ring flow-ring--blur" aria-hidden="true"></span>
+              <span class="flow-ring" aria-hidden="true"></span>
+              <button class="submit-button" type="submit">Create policy</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="section anatomy-section">
+      <div class="section-heading">
+        <div>
+          <p class="section-index">05</p>
+          <h2>结构拆解</h2>
+        </div>
+        <p>所有组件都只需要内容层和三层流光边缘，尺寸与圆角由容器继承。</p>
+      </div>
+
+      <div class="anatomy panel">
+        <div class="anatomy-visual">
+          <div class="anatomy-ring anatomy-ring-a"></div>
+          <div class="anatomy-ring anatomy-ring-b"></div>
+          <div class="anatomy-content">Content</div>
+        </div>
+
+        <ol>
+          <li><strong>清晰边线</strong><span>负责流动轮廓与高亮核心。</span></li>
+          <li><strong>模糊光晕</strong><span>复制边线并使用 blur，形成外发光。</span></li>
+          <li><strong>内容表面</strong><span>真实按钮、输入框或卡片，覆盖在流光之上。</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status">Policy created — demo only</div>
+  <script src="./flow-glow.js"></script>
+</body>
+</html>
